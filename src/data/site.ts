@@ -9,11 +9,9 @@ export const site = {
   locale: 'en_US',
 };
 
-// TODO: replace these placeholders with your real details.
 export const contact = {
-  email: 'your.email@example.com',
-  linkedin: 'https://www.linkedin.com/in/your-handle/',
-  github: 'https://github.com/your-handle',
+  email: 'marvinveliz@seahawkmedia.com',
+  github: 'https://github.com/marvinveliz-lab',
 };
 
 export const services = [

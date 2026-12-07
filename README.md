@@ -47,7 +47,7 @@ Both `dev` and `preview` listen on `0.0.0.0:8080`, and `astro.config.mjs` allows
 
 Almost all text lives in **`src/data/site.ts`**: services, process steps, AI workflow, case studies, toolkit and contact links.
 
-- **Contact links** are placeholders: update `contact.email`, `contact.linkedin` and `contact.github`.
+- **Contact links**: `contact.email` and `contact.github`.
 - Section layouts are in `src/components/`, global styles and design tokens in `src/styles/global.css` (change `--accent` to re-theme).
 - Favicon and Open Graph image: edit `public/favicon.svg` or `scripts/generate-images.mjs`, then run `node scripts/generate-images.mjs` to regenerate the PNGs.
 

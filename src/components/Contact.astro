@@ -4,7 +4,6 @@ import { contact } from '../data/site';
 
 const links = [
   { icon: 'mail', label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
-  { icon: 'linkedin', label: 'LinkedIn', value: contact.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), href: contact.linkedin },
   { icon: 'github', label: 'GitHub', value: contact.github.replace(/^https?:\/\//, ''), href: contact.github },
 ];
 ---
@@ -46,6 +45,7 @@ const links = [
     text-align: center;
     gap: 1.25rem;
     max-width: 46rem;
+
     margin-inline: auto;
   }
   h2 {
@@ -61,7 +61,7 @@ const links = [
   }
   .links {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
     width: 100%;
     margin-top: 2.5rem;
