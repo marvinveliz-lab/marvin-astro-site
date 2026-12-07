@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+import { services } from '../data/site';
+---
+
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services &amp; expertise</span>
+      <h2 id="services-title" class="section-title">What I handle, day in and day out.</h2>
+      <p class="lead">
+        From emergency malware cleanups to the quiet weekly work that keeps sites from ever needing one.
+      </p>
+    </div>
+
+    <ul class="grid">
+      {services.map((s, i) => (
+        <li class="card reveal" style={`--delay: ${(i % 3) * 80}ms`}>
+          <span class="icon"><Icon name={s.icon} /></span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+          <ul class="tags" aria-label="Keywords">
+            {s.tags.map((t) => <li class="tag">{t}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 1rem;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 10px;
+    color: var(--accent);
+    background: linear-gradient(135deg, rgb(94 234 212 / 0.16), rgb(139 92 246 / 0.16));
+    border: 1px solid rgb(255 255 255 / 0.1);
+  }
+  h3 {
+    font-size: 1.25rem;
+    margin-top: 0.4rem;
+  }
+  p {
+    color: var(--text-muted);
+    font-size: 0.975rem;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+</style>

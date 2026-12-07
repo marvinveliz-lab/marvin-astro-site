@@ -1,0 +1,113 @@
+---
+import Icon from './Icon.astro';
+import { contact } from '../data/site';
+
+const links = [
+  { icon: 'mail', label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
+  { icon: 'linkedin', label: 'LinkedIn', value: contact.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), href: contact.linkedin },
+  { icon: 'github', label: 'GitHub', value: contact.github.replace(/^https?:\/\//, ''), href: contact.github },
+];
+---
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="wrap reveal">
+      <span class="eyebrow">Contact</span>
+      <h2 id="contact-title">Got a WordPress site that needs rescuing, or just better care?</h2>
+      <p class="lead">
+        Happy to talk shop, in English or Spanish. The fastest way to reach me is email.
+      </p>
+      <a href={links[0].href} class="btn btn-primary big">
+        Say hello <Icon name="arrow" size={18} />
+      </a>
+
+      <ul class="links">
+        {links.map((l) => (
+          <li>
+            <a href={l.href} rel={l.icon === 'mail' ? undefined : 'me noopener'} target={l.icon === 'mail' ? undefined : '_blank'}>
+              <Icon name={l.icon} size={20} />
+              <span class="meta">
+                <span class="label">{l.label}</span>
+                <span class="value">{l.value}</span>
+              </span>
+              {l.icon !== 'mail' && <span class="sr-only">(opens in a new tab)</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+  h2 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+  }
+  .lead {
+    max-width: 34rem;
+  }
+  .big {
+    margin-top: 0.75rem;
+    padding: 0.95rem 1.6rem;
+    font-size: 1.05rem;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 2.5rem;
+  }
+  .links a {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    text-align: left;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .links a:hover {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    transform: translateY(-2px);
+  }
+  .links :global(svg) {
+    flex: none;
+    color: var(--accent);
+  }
+  .meta {
+    display: grid;
+    min-width: 0;
+  }
+  .label {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .value {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .links {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

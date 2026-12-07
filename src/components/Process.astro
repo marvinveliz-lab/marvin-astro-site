@@ -1,0 +1,212 @@
+---
+import { processSteps } from '../data/site';
+---
+
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Process</span>
+      <h2 id="process-title" class="section-title">Investigate first. Change second.</h2>
+      <p class="lead">
+        Read-only investigation comes first. Changes happen only once the cause is confirmed, and
+        every fix leaves a paper trail.
+      </p>
+    </div>
+
+    <div class="timeline" data-timeline style="--p: 0">
+      <div class="track" aria-hidden="true"><span class="fill"></span></div>
+      <ol class="steps">
+        {processSteps.map((step, i) => (
+          <li class="step" data-step style={`--i: ${i}`}>
+            <span class="node" aria-hidden="true"></span>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tl = document.querySelector<HTMLElement>('[data-timeline]');
+  if (tl) {
+    const steps = Array.from(tl.querySelectorAll<HTMLElement>('[data-step]'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const track = tl.querySelector<HTMLElement>('.track');
+    const setProgress = (p: number) => {
+      tl.style.setProperty('--p', p.toFixed(4));
+      if (!track) return;
+      // A step lights up once the fill reaches its node (works for both orientations)
+      const t = track.getBoundingClientRect();
+      const vertical = t.height > t.width;
+      const len = vertical ? t.height : t.width;
+      steps.forEach((s) => {
+        const node = s.querySelector('.node')!.getBoundingClientRect();
+        const pos = vertical ? node.top + node.height / 2 - t.top : node.left + node.width / 2 - t.left;
+        s.classList.toggle('active', p * len >= pos - 2);
+      });
+    };
+
+    if (reduce || !('IntersectionObserver' in window)) {
+      setProgress(1);
+    } else {
+      tl.classList.add('animated');
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const r = tl.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // Starts filling when the timeline enters the lower part of the viewport,
+        // finishes after scrolling roughly its height plus a third of the screen.
+        const p = (vh * 0.8 - r.top) / (r.height + vh * 0.35);
+        setProgress(Math.min(1, Math.max(0, p)));
+      };
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+      // Only listen while the section is near the viewport
+      const io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) {
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', onScroll, { passive: true });
+          update();
+        } else {
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('resize', onScroll);
+          update();
+        }
+      });
+      io.observe(tl);
+    }
+  }
+</script>
+
+<style>
+  .timeline {
+    --n: 5;
+    --node: 14px;
+    position: relative;
+  }
+
+  /* Horizontal track (desktop): runs from the first node to the last */
+  .track {
+    position: absolute;
+    top: calc(var(--node) / 2 - 1px);
+    left: calc(var(--node) / 2);
+    /* end at the last node, which sits at the start of the last column */
+    right: calc((100% - 4 * 1.25rem) / var(--n) - var(--node) / 2);
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.1);
+    overflow: hidden;
+  }
+  .fill {
+    position: absolute;
+    inset: 0;
+    background: var(--grad);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p));
+    box-shadow: 0 0 12px rgb(94 234 212 / 0.6);
+  }
+
+  .steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    position: relative;
+    padding-top: calc(var(--node) + 1.25rem);
+  }
+  .node {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--node);
+    height: var(--node);
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid rgb(255 255 255 / 0.2);
+    transition:
+      border-color 0.4s var(--ease),
+      background-color 0.4s var(--ease),
+      box-shadow 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    transition: color 0.4s var(--ease);
+  }
+  h3 {
+    font-size: 1.2rem;
+    margin: 0.5rem 0 0.45rem;
+  }
+  p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* Animated state (JS on, motion allowed): steps start dimmed and light up */
+  .timeline:global(.animated) .step h3,
+  .timeline:global(.animated) .step p {
+    opacity: 0.45;
+    transform: translateY(6px);
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+  }
+  .step:global(.active) .node {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 5px rgb(94 234 212 / 0.15), 0 0 18px rgb(94 234 212 / 0.6);
+    transform: scale(1.1);
+  }
+  .step:global(.active) .num {
+    color: var(--accent);
+  }
+  .timeline:global(.animated) .step:global(.active) h3,
+  .timeline:global(.animated) .step:global(.active) p {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Vertical timeline on smaller screens */
+  @media (max-width: 960px) {
+    .track {
+      top: calc(var(--node) / 2);
+      bottom: 0;
+      left: calc(var(--node) / 2 - 1px);
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+    .fill {
+      transform-origin: 50% 0;
+      transform: scaleY(var(--p));
+    }
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .step {
+      padding-top: 0;
+      padding-left: calc(var(--node) + 1.25rem);
+    }
+    .num {
+      display: block;
+      line-height: var(--node);
+    }
+  }
+</style>

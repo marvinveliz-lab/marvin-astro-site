@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import { caseStudies } from '../data/site';
+---
+
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Case studies</span>
+      <h2 id="work-title" class="section-title">Recent rescues.</h2>
+      <p class="lead">
+        Anonymized on purpose: these are white-label clients, so the names stay confidential. The
+        work speaks for itself.
+      </p>
+    </div>
+
+    <div class="grid">
+      {caseStudies.map((c, i) => (
+        <article class="card reveal" style={`--delay: ${i * 90}ms`} aria-labelledby={`case-${i}`}>
+          <span class="tag">{c.label}</span>
+          <h3 id={`case-${i}`}>{c.title}</h3>
+          <p class="problem">{c.problem}</p>
+          <ul class="work">
+            {c.work.map((w) => (
+              <li><Icon name="check" size={16} />{w}</li>
+            ))}
+          </ul>
+          <p class="result">
+            <span class="sr-only">Result: </span>
+            <Icon name="arrow" size={16} />
+            {c.result}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .card .tag {
+    width: fit-content;
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    background: var(--accent-soft);
+  }
+  h3 {
+    font-size: 1.35rem;
+  }
+  .problem {
+    color: var(--text-muted);
+    font-size: 0.975rem;
+  }
+  .work {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+  }
+  .work li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .work :global(svg) {
+    flex: none;
+    margin-top: 0.3rem;
+    color: var(--accent);
+  }
+  .result {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-weight: 600;
+  }
+  .result :global(svg) {
+    flex: none;
+    margin-top: 0.3rem;
+    color: var(--accent);
+  }
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: 1fr;
+      max-width: 40rem;
+    }
+  }
+</style>

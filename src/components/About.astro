@@ -1,0 +1,137 @@
+---
+import Icon from './Icon.astro';
+const facts = [
+  { k: 'Role', v: 'WordPress Developer, Care team' },
+  { k: 'Agency', v: 'Seahawk Media · New Delhi, India' },
+  { k: 'Based in', v: 'Venezuela · 100% remote' },
+  { k: 'Since', v: '2025' },
+];
+---
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="container grid">
+    <div class="section-head reveal">
+      <span class="eyebrow">About</span>
+      <h2 id="about-title" class="section-title">The developer behind the maintenance plan.</h2>
+    </div>
+
+    <div class="body">
+      <div class="text reveal">
+        <p>
+          I’m a WordPress Developer at{' '}
+          <a href="https://seahawkmedia.com" rel="noopener">Seahawk Media</a>, a web services agency
+          based in New Delhi, India, working 100% remote from Venezuela. Since 2025 I’ve been part of
+          the Care team, contributing as a WordPress specialist: fixing what breaks, improving what
+          works, and helping the team ship better results for our partners.
+        </p>
+        <p>
+          Every day I maintain and rescue client WordPress sites for hosting and agency partners:
+          cleaning up hacks, closing vulnerabilities, speeding things up and keeping updates boring,
+          in the best possible way. The client sees a site that just works; I see the logs, the
+          diffs and the checklist that got it there.
+        </p>
+        <p class="lang">
+          <Icon name="globe" size={18} />
+          <span><strong>English / Español</strong>: I work comfortably in both.</span>
+        </p>
+      </div>
+
+      <dl class="facts reveal" style="--delay: 100ms">
+        {facts.map((f) => (
+          <div>
+            <dt>{f.k}</dt>
+            <dd>{f.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-top: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .grid > .section-head {
+    margin-bottom: 0;
+  }
+  .body {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .text {
+    display: grid;
+    gap: 1.25rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+  .text a {
+    color: var(--text);
+  }
+  .text a:hover {
+    color: var(--accent);
+  }
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: fit-content;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgb(94 234 212 / 0.08), rgb(139 92 246 / 0.08));
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .lang :global(svg) {
+    color: var(--accent);
+    flex: none;
+  }
+  .lang strong {
+    color: var(--text);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .facts div {
+    background: rgb(12 15 21 / 0.85);
+    padding: 1.1rem 1.25rem;
+  }
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  dd {
+    margin: 0.3rem 0 0;
+    font-weight: 500;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .section-head {
+      margin-bottom: 0;
+    }
+  }
+  @media (max-width: 520px) {
+    .facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

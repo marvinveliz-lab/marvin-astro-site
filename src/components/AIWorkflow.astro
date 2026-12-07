@@ -1,0 +1,124 @@
+---
+import Icon from './Icon.astro';
+import { aiUses } from '../data/site';
+---
+
+<section class="section" id="ai" aria-labelledby="ai-title">
+  <div class="container">
+    <div class="panel reveal">
+      <div class="intro">
+        <span class="eyebrow">AI-powered workflow</span>
+        <h2 id="ai-title" class="section-title">
+          Claude in the loop, <span class="accent">every single day.</span>
+        </h2>
+        <p class="lead">
+          I use Claude and Claude Code daily as a force multiplier: faster triage, sharper
+          investigations and clearer communication, with a human making every call on a client’s site.
+        </p>
+        <p class="built">
+          <Icon name="sparkles" size={18} />
+          <span>This site was built with <strong>Claude Code + Astro</strong> in under an hour.</span>
+        </p>
+      </div>
+
+      <ul class="uses">
+        {aiUses.map((u, i) => (
+          <li class="reveal" style={`--delay: ${i * 80}ms`}>
+            <span class="check"><Icon name="check" size={16} /></span>
+            <div>
+              <h3>{u.title}</h3>
+              <p>{u.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding: clamp(1.75rem, 5vw, 3.5rem);
+    border-radius: calc(var(--radius) + 6px);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+    background:
+      radial-gradient(700px circle at 100% 0%, var(--accent-glow), transparent 55%),
+      radial-gradient(500px circle at 0% 100%, var(--accent-soft), transparent 60%),
+      var(--bg-elev);
+    overflow: hidden;
+  }
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+  .accent {
+    color: var(--accent);
+  }
+  .built {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: fit-content;
+    margin-top: 0.5rem;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .built :global(svg) {
+    color: var(--accent);
+    flex: none;
+  }
+  .built strong {
+    color: var(--text);
+  }
+  .uses {
+    display: grid;
+    gap: 0.75rem;
+    align-content: center;
+  }
+  .uses li {
+    display: flex;
+    gap: 1rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    border: 1px solid var(--border);
+    transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .uses li:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    transform: translateX(4px);
+  }
+  .check {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  h3 {
+    font-size: 1.05rem;
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+  .uses p {
+    margin-top: 0.2rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  @media (max-width: 900px) {
+    .panel {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

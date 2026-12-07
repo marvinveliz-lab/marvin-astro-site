@@ -1,0 +1,107 @@
+---
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
+  { href: '#process', label: 'Process' },
+  { href: '#ai', label: 'AI Workflow' },
+  { href: '#work', label: 'Work' },
+];
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href="#top" class="brand" aria-label="Marvin Veliz, back to top">
+      <span class="mark" aria-hidden="true">MV</span>
+      <span class="brand-name">Marvin Veliz</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a href="#contact" class="btn btn-ghost cta">Contact</a>
+  </div>
+</header>
+
+<style>
+  /* Fallback when backdrop-filter is unsupported: fully opaque */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header {
+      background: var(--bg) !important;
+    }
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(5 6 10 / 0.88);
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.6);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 4.25rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .brand:hover {
+    color: var(--text);
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2-soft));
+    color: var(--accent-ink);
+    font-size: 0.85rem;
+    letter-spacing: -0.02em;
+    transition: transform 0.3s var(--ease);
+  }
+  .brand:hover .mark {
+    transform: rotate(-6deg);
+  }
+  nav ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+  nav a {
+    display: block;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.925rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  nav a:hover {
+    color: var(--text);
+    background: var(--bg-elev-2);
+  }
+  .cta {
+    padding: 0.5rem 1.05rem;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 820px) {
+    nav {
+      display: none;
+    }
+  }
+  @media (max-width: 380px) {
+    .brand-name {
+      display: none;
+    }
+  }
+</style>

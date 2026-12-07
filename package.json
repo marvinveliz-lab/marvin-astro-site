@@ -1,0 +1,23 @@
+{
+  "name": "marvin-astro-site",
+  "version": "1.0.0",
+  "description": "Personal portfolio of Marvin Veliz, WordPress Developer",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "type": "module",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "astro": "^7.4.14"
+  },
+  "private": true,
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

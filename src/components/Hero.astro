@@ -1,0 +1,405 @@
+---
+import Icon from './Icon.astro';
+
+type Line =
+  | { kind: 'cmd'; text: string }
+  | { kind: 'out'; label?: string; text: string; tone?: 'ok' | 'num' };
+
+const lines: Line[] = [
+  { kind: 'cmd', text: 'wp core verify-checksums' },
+  { kind: 'out', label: 'Success:', text: 'WordPress installation verifies against checksums.', tone: 'ok' },
+  { kind: 'cmd', text: 'wp plugin verify-checksums --all' },
+  { kind: 'out', label: 'Success:', text: 'Verified 24 of 24 plugins.', tone: 'ok' },
+  { kind: 'cmd', text: 'wp plugin list --update=available --format=count' },
+  { kind: 'out', text: '0', tone: 'num' },
+  { kind: 'cmd', text: 'wp cache flush' },
+  { kind: 'out', label: 'Success:', text: 'The cache was flushed.', tone: 'ok' },
+];
+
+const transcript = lines
+  .map((l) => (l.kind === 'cmd' ? `$ ${l.text}` : `${l.label ? l.label + ' ' : ''}${l.text}`))
+  .join('\n');
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="aurora" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <div class="container layout">
+    <div class="copy">
+      <p class="status reveal">
+        <span class="dot" aria-hidden="true"></span>
+        Remote from Venezuela · Care team at Seahawk Media
+      </p>
+      <h1 id="hero-title" class="reveal" style="--delay: 60ms">
+        <span class="name">Marvin<br />Veliz</span>
+        <span class="role">WordPress Developer</span>
+      </h1>
+      <p class="pitch reveal" style="--delay: 120ms">
+        I keep WordPress sites <strong>fast, secure and online</strong>, and bring hacked ones back
+        to clean, working order for agency and hosting partners.
+      </p>
+      <div class="actions reveal" style="--delay: 180ms">
+        <a href="#work" class="btn btn-primary">
+          See case studies <Icon name="arrow" size={18} />
+        </a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+
+    <figure class="terminal reveal" style="--delay: 240ms">
+      <div class="term-bar" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <em>ssh · client-site</em>
+      </div>
+      <figcaption class="sr-only">Example WP-CLI integrity check session:</figcaption>
+      <pre class="sr-only">{transcript}</pre>
+      <div class="term-body" aria-hidden="true" data-terminal>
+        {lines.map((l) =>
+          l.kind === 'cmd' ? (
+            <div class="line cmd" data-kind="cmd">
+              <span class="p">$</span>
+              <span class="text-wrap">
+                <span class="ghost">{l.text}</span>
+                <span class="typed">{l.text}</span>
+              </span>
+            </div>
+          ) : (
+            <div class="line out" data-kind="out">
+              {l.label && <span class="ok">{l.label} </span>}
+              <span class={l.tone === 'num' ? 'num' : undefined}>{l.text}</span>
+            </div>
+          ),
+        )}
+        <div class="line cmd final" data-kind="final">
+          <span class="p">$</span>
+          <span class="caret"></span>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const term = document.querySelector<HTMLElement>('[data-terminal]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (term && !reduce) {
+    const lines = Array.from(term.querySelectorAll<HTMLElement>('.line'));
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    // Hide everything (height stays reserved via visibility, so no layout shift)
+    term.classList.add('is-typing');
+    lines.forEach((l) => {
+      const typed = l.querySelector<HTMLElement>('.typed');
+      if (typed) {
+        typed.dataset.full = typed.textContent ?? '';
+        typed.textContent = '';
+      }
+    });
+
+    const run = async () => {
+      await sleep(500);
+      for (const line of lines) {
+        line.classList.add('shown');
+        const typed = line.querySelector<HTMLElement>('.typed');
+        if (line.dataset.kind === 'cmd' && typed) {
+          const full = typed.dataset.full ?? '';
+          typed.classList.add('active');
+          for (let i = 1; i <= full.length; i++) {
+            typed.textContent = full.slice(0, i);
+            await sleep(28 + Math.random() * 45);
+          }
+          await sleep(260);
+          typed.classList.remove('active');
+        } else if (line.dataset.kind === 'out') {
+          await sleep(320);
+        }
+      }
+    };
+
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        run();
+      }
+    });
+    io.observe(term);
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(3.5rem, 9vw, 6.5rem) clamp(3rem, 7vw, 5rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* ---- Aurora: soft radial blobs, only transform is animated (cheap) ---- */
+  .aurora {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+  }
+  .blob {
+    position: absolute;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    opacity: 0.55;
+    will-change: transform;
+  }
+  .b1 {
+    top: -30vmax;
+    right: -18vmax;
+    background: radial-gradient(circle, rgb(94 234 212 / 0.35), transparent 62%);
+    animation: drift1 22s ease-in-out infinite alternate;
+  }
+  .b2 {
+    top: -10vmax;
+    left: -25vmax;
+    background: radial-gradient(circle, rgb(139 92 246 / 0.38), transparent 62%);
+    animation: drift2 28s ease-in-out infinite alternate;
+  }
+  .b3 {
+    bottom: -38vmax;
+    left: 20%;
+    background: radial-gradient(circle, rgb(56 189 248 / 0.22), transparent 62%);
+    animation: drift3 34s ease-in-out infinite alternate;
+  }
+  @keyframes drift1 {
+    to { transform: translate3d(-14vmax, 10vmax, 0) scale(1.15); }
+  }
+  @keyframes drift2 {
+    to { transform: translate3d(18vmax, 8vmax, 0) scale(0.9); }
+  }
+  @keyframes drift3 {
+    to { transform: translate3d(-12vmax, -10vmax, 0) scale(1.2); }
+  }
+
+  /* ---- Grid overlay fading out toward the edges ---- */
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 75%);
+  }
+  .hero::after {
+    /* fade the hero into the page */
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 8rem;
+    z-index: -1;
+    background: linear-gradient(transparent, var(--bg));
+    pointer-events: none;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgb(94 234 212 / 0.6); }
+    70% { box-shadow: 0 0 0 8px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+
+  h1 {
+    letter-spacing: -0.045em;
+  }
+  .name {
+    display: block;
+    font-size: clamp(3.6rem, 10vw, 7.25rem);
+    line-height: 0.92;
+    font-weight: 700;
+    padding-bottom: 0.06em; /* keep descenders inside the clipped gradient */
+    background: linear-gradient(
+      100deg,
+      #f4f6fb 0%,
+      #f4f6fb 30%,
+      var(--accent) 45%,
+      var(--accent-2-soft) 58%,
+      #f4f6fb 72%,
+      #f4f6fb 100%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 9s ease-in-out infinite;
+  }
+  @keyframes shine {
+    0% { background-position: 100% 0; }
+    50% { background-position: 0% 0; }
+    100% { background-position: 100% 0; }
+  }
+  .role {
+    display: block;
+    margin-top: 1rem;
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: -0.02em;
+  }
+  .pitch {
+    margin-top: 1.4rem;
+    max-width: 34rem;
+    font-size: clamp(1.08rem, 1.8vw, 1.2rem);
+    color: var(--text-muted);
+  }
+  .pitch strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  /* ---- Terminal ---- */
+  .terminal {
+    margin: 0;
+    min-width: 0;
+    background: rgb(8 10 15 / 0.72);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow:
+      0 40px 80px -40px rgb(0 0 0 / 0.8),
+      0 0 0 1px rgb(255 255 255 / 0.02) inset,
+      0 0 60px -20px rgb(139 92 246 / 0.35);
+    overflow: hidden;
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .term-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.14);
+  }
+  .term-bar em {
+    margin-left: auto;
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-faint);
+  }
+  .term-body {
+    padding: 1.15rem 1.25rem 1.35rem;
+    font-family: var(--font-mono);
+    font-size: clamp(0.72rem, 1.1vw, 0.8rem);
+    line-height: 1.75;
+    color: #cfd6e2;
+  }
+  .line {
+    /* wrap instead of scrolling horizontally */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .line.cmd {
+    display: flex;
+    gap: 0.6ch;
+  }
+  .text-wrap {
+    position: relative;
+    min-width: 0;
+    flex: 1;
+  }
+  .ghost {
+    visibility: hidden;
+  }
+  .typed {
+    position: absolute;
+    inset: 0;
+  }
+  .p { color: var(--text-faint); }
+  .ok { color: var(--accent); }
+  .num { color: #fcd34d; }
+
+  /* typing state (set by JS) */
+  .term-body:global(.is-typing) .line {
+    visibility: hidden;
+  }
+  .term-body:global(.is-typing) .line:global(.shown) {
+    visibility: visible;
+  }
+  .term-body:global(.is-typing) .final .caret {
+    visibility: inherit;
+  }
+  .typed:global(.active)::after,
+  .caret {
+    content: '';
+    display: inline-block;
+    width: 0.55em;
+    height: 1.15em;
+    vertical-align: text-bottom;
+    background: var(--accent);
+  }
+  .caret {
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob,
+    .name,
+    .caret,
+    .dot {
+      animation: none !important;
+    }
+  }
+</style>
