@@ -31,6 +31,8 @@ jobs:
 
       # Change these two lines if your project installs or builds another way.
       - name: Install and build
+        env:
+          SITE_URL: https://marvin.seahawkdirect.com
         run: |
           npm ci
           npm run build
@@ -41,8 +43,8 @@ jobs:
 
       - name: Publish, and wait until it is live
         env:
-          SITE_KEY: ${{ secrets.SITE_KEY }}
-          PUBLISH_URL: https://app.airpanel.net/api/v1/sites/st_sbnnkflisddl5ybb/deployments
+          SITE_KEY: ${{ secrets.SITE_KEY_SHD }}
+          PUBLISH_URL: https://app.airpanel.net/api/v1/sites/st_pak46s2etzgadmus/deployments
         run: |
           if [ -z "$SITE_KEY" ]; then echo "Add the site key to this repository as a secret named SITE_KEY."; exit 1; fi
           said() { printf '%s' "$1" | jq -r "$2" 2>/dev/null || printf '%s' "$1"; }
